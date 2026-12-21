@@ -1,7 +1,461 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kelly Papania Art</title></head>
-<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#18273B;color:#F4EFE6;font-family:Georgia,serif">
-<p style="font-size:22px">Kelly Papania Art · Coming soon</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelly Papania Art · Original paintings</title>
+<meta name="description" content="Original, one-of-a-kind paintings by Kelly Papania. See available work and get in touch about a piece.">
+<meta property="og:title" content="Kelly Papania Art">
+<meta property="og:description" content="Original, one-of-a-kind paintings by Kelly Papania.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#18273B">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* ===================== EDIT HERE ===================== */
+const SITE = {
+  feedUrl: 'https://script.google.com/macros/s/AKfycbwhG57jx0u1_8aTEaaGZ5h8oTlOLB-_xjakRBYFw7VziDeg2HpjdxQ-AlNiIcNvHzCRPQ/exec',
+  email: 'hello@kellypapania.art',
+  instagram: 'kellypapania.art',        // handle without the @
+  heroTitle: 'One of a kind, made to live with',
+  heroText: "Original paintings by Kelly Papania. Every piece is the only one, so when it's gone, it's gone.",
+  // About section: it stays hidden until aboutText is filled in.
+  aboutTitle: '',
+  aboutText: '',
+  artistPhoto: '',                      // e.g. 'kelly.jpg' after uploading a photo to the repository
+  // Upcoming shows: the section stays hidden while this list is empty.
+  // Example: { name: 'Spring Arts Market', date: 'March 14', place: 'Baton Rouge' }
+  shows: []
+};
+/* ===================================================== */
+</script>
+<style>
+:root{--navy:#18273B;--deep:#142134;--card:#22344C;--mat:#1B2C42;--line:#2C3F58;--gold:#CDA85A;--cream:#F4EFE6;--muted:#B7C0CC;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--cream);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+@media(min-width:760px){.wrap{padding:0 40px}}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.eyebrow::after{content:"";width:48px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;background:var(--gold);color:var(--navy);font:inherit;font-size:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#D9B76D}
+.muted{color:var(--muted)}
+
+/* header */
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(24,39,59,.96);backdrop-filter:blur(6px);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.logo img{height:52px;width:auto}
+nav{display:flex;gap:4px}
+nav a{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;padding:14px 10px}
+nav a:hover{color:var(--gold)}
+@media(min-width:760px){nav{gap:20px}nav a{font-size:12px}}
+
+/* hero */
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding-top:48px;padding-bottom:56px}
+.hero .text{flex:999 1 380px;display:flex;flex-direction:column;gap:18px}
+.hero h1{font-size:clamp(34px,6vw,48px);line-height:1.15}
+.hero p{margin:0;font-size:16px;line-height:1.7;color:var(--muted);max-width:480px}
+.hero .btn{align-self:flex-start;margin-top:6px}
+.hero-img{flex:1 1 340px;max-width:560px;aspect-ratio:5/4;border-radius:16px;background:var(--card);overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+
+/* gallery */
+.band{background:var(--deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#work .wrap{padding-top:56px;padding-bottom:72px;display:flex;flex-direction:column;gap:24px}
+.work-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px}
+.work-head h2{font-size:34px}
+.chip{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--cream);font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+.sizes .chip{height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px}
+.sizes .chip b{font-weight:600;font-size:14px}.sizes .chip span{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;position:relative}
+.card .mat{aspect-ratio:4/5;background:var(--mat);display:flex;align-items:center;justify-content:center;padding:18px}
+.card .mat img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card.sold .mat img{opacity:.5;box-shadow:none}
+.card .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.card .title{font-family:var(--serif);font-size:17px;line-height:1.3}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.price{font-weight:600;color:var(--gold)}
+.badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--gold);color:var(--navy)}
+.badge.sold{background:var(--cream)}
+@media(max-width:520px){.card .mat{padding:10px}.card .title{font-size:15px}.card .meta{font-size:12px}}
+.note{text-align:center;padding:32px 0;color:var(--muted);font-size:15px;line-height:1.6}
+.skeleton .mat{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+
+/* about + shows */
+#about .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+#about .photo{flex:1 1 280px;max-width:420px;aspect-ratio:4/5;border-radius:16px;object-fit:cover}
+#about .text{flex:999 1 360px;display:flex;flex-direction:column;gap:18px}
+#about h2{font-size:30px;line-height:1.25}
+#about p{margin:0;font-size:16px;line-height:1.75;color:var(--muted);white-space:pre-line;max-width:600px}
+.shows{display:flex;flex-direction:column;max-width:600px;margin-top:8px}
+.shows .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.shows .row:last-child{border-bottom:1px solid var(--line)}
+
+/* contact */
+#contact .wrap{padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+#contact h2{font-size:32px}
+#contact p{margin:0;max-width:480px;line-height:1.7}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;font-size:14px}
+.links a{padding:12px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:calc(22px + env(safe-area-inset-bottom));font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line)}
+
+/* piece view */
+#piece .wrap{padding-top:16px;padding-bottom:64px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--cream)}
+.piece{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;margin-top:12px}
+.viewer{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.stage{height:min(72vh,640px);min-height:320px;border-radius:16px;background:var(--deep);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage img.art{max-width:86%;max-height:86%;object-fit:contain;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.stage img.room{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:10px}
+.thumbs button{width:68px;height:68px;padding:0;border-radius:10px;overflow:hidden;border:2px solid var(--line);background:var(--deep);cursor:pointer}
+.thumbs button[aria-pressed="true"]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.details{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.details h1{font-size:36px;line-height:1.2}
+.status{align-self:flex-start;font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--gold);color:var(--navy)}
+.status.sold{background:var(--cream)}
+.details .bigprice{font-size:26px;font-weight:600;color:var(--gold)}
+.specs{border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.details p{margin:0;font-size:15px;line-height:1.75;color:var(--muted);white-space:pre-line}
+.details .small{font-size:13px;text-align:center}
+.more{margin-top:56px;display:flex;flex-direction:column;gap:20px}
+.more h2{font-size:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="Kelly Papania Art, home"><img src="logo.png" alt="Kelly Papania Art" width="53" height="52"></a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about" id="nav-about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="text">
+        <span class="eyebrow">Original artwork</span>
+        <h1 id="hero-title"></h1>
+        <p id="hero-text"></p>
+        <a class="btn" href="#work">See available work</a>
+      </div>
+      <div class="hero-img" id="hero-img"></div>
+    </div>
+  </section>
+
+  <section id="work" class="band">
+    <div class="wrap">
+      <div class="work-head">
+        <h2>The work</h2>
+        <button class="chip" id="avail" type="button" aria-pressed="false">Available only</button>
+      </div>
+      <div class="sizes" id="sizes" role="group" aria-label="Filter by size"></div>
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <p class="note" id="note" hidden></p>
+    </div>
+  </section>
+
+  <section id="about" hidden>
+    <div class="wrap">
+      <img class="photo" id="artist-photo" alt="Kelly Papania" hidden>
+      <div class="text">
+        <span class="eyebrow">About the artist</span>
+        <h2 id="about-title"></h2>
+        <p id="about-text"></p>
+        <div id="shows-block" hidden>
+          <span class="eyebrow" style="margin-top:12px">See the work in person</span>
+          <div class="shows" id="shows"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="wrap">
+      <h2>Interested in a piece?</h2>
+      <p class="muted">Send a note about any work or ask about a commission. Kelly replies personally.</p>
+      <a class="btn" id="email-btn" href="#">Email Kelly</a>
+      <div class="links"><a id="email-link" href="#"></a><a id="ig-link" href="#" target="_blank" rel="noopener"></a></div>
+    </div>
+  </section>
+</main>
+
+<main id="piece" hidden>
+  <div class="wrap">
+    <a class="back" href="#work"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All work</a>
+    <div id="piece-body"></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span id="copy"></span><span>KellyPapania.art</span></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const CACHE_KEY = 'kp-feed-v1';
+  const state = { feed: null, sizes: [], availOnly: false, view: 'art', error: false };
+
+  /* ---------- tiny DOM helper: text is always set as text, never as HTML ---------- */
+  function el(tag, attrs, kids) {
+    const n = document.createElement(tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => {
+      if (v == null || v === false) return;
+      if (k === 'text') n.textContent = v;
+      else if (k === 'class') n.className = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach((c) => c && n.appendChild(c));
+    return n;
+  }
+  const money = (n) => '$' + Number(n).toLocaleString('en-US');
+  const safeUrl = (u) => (/^https:\/\//.test(String(u || '')) ? String(u) : '');
+
+  /* ---------- static text from SITE ---------- */
+  function fillStatic() {
+    $('hero-title').textContent = SITE.heroTitle;
+    $('hero-text').textContent = SITE.heroText;
+    const mail = 'mailto:' + SITE.email;
+    $('email-btn').href = mail;
+    $('email-link').href = mail;
+    $('email-link').textContent = SITE.email;
+    if (SITE.instagram) {
+      $('ig-link').href = 'https://instagram.com/' + SITE.instagram.replace(/^@/, '');
+      $('ig-link').textContent = 'Instagram @' + SITE.instagram.replace(/^@/, '');
+    } else $('ig-link').hidden = true;
+    $('copy').textContent = '© ' + new Date().getFullYear() + ' Kelly Papania';
+
+    const hasAbout = String(SITE.aboutText || '').trim() !== '';
+    const shows = (SITE.shows || []).filter((s) => s && s.name);
+    $('about').hidden = !hasAbout && !shows.length;
+    $('nav-about').hidden = $('about').hidden;
+    $('about-title').textContent = SITE.aboutTitle || '';
+    $('about-title').hidden = !SITE.aboutTitle;
+    $('about-text').textContent = SITE.aboutText || '';
+    $('about-text').hidden = !hasAbout;
+    if (SITE.artistPhoto) { $('artist-photo').src = SITE.artistPhoto; $('artist-photo').hidden = false; }
+    $('shows-block').hidden = !shows.length;
+    shows.forEach((s) => $('shows').appendChild(el('div', { class: 'row' }, [
+      el('span', { text: s.name }),
+      el('span', { class: 'muted', text: [s.date, s.place].filter(Boolean).join(' · ') })
+    ])));
+  }
+
+  /* ---------- data ---------- */
+  function loadCached() {
+    try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (c && Array.isArray(c.pieces)) return c; } catch (e) {}
+    return null;
+  }
+  function saveCached(feed) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(feed)); } catch (e) {} }
+
+  async function fetchFeed() {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(SITE.feedUrl, { signal: ctrl.signal });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const feed = await res.json();
+      if (!feed || !Array.isArray(feed.pieces)) throw new Error('Bad feed');
+      return feed;
+    } finally { clearTimeout(t); }
+  }
+
+  /* ---------- gallery ---------- */
+  function visiblePieces() {
+    const all = (state.feed && state.feed.pieces) || [];
+    return all.filter((p) => (!state.sizes.length || state.sizes.includes(p.group)) &&
+      (!state.availOnly || p.status === 'available'));
+  }
+
+  function card(p) {
+    const sold = p.status === 'sold';
+    const priceText = sold ? 'Sold' : (p.price != null ? money(p.price) : 'Inquire');
+    return el('a', { class: 'card' + (sold ? ' sold' : ''), href: '#/piece/' + encodeURIComponent(p.id) }, [
+      el('div', { class: 'mat' }, [el('img', { src: safeUrl(p.thumb), alt: p.title, loading: 'lazy' })]),
+      p.status === 'hold' ? el('span', { class: 'badge', text: 'On hold' }) : null,
+      sold ? el('span', { class: 'badge sold', text: 'Sold' }) : null,
+      el('span', { class: 'info' }, [
+        el('span', { class: 'title', text: p.title }),
+        el('span', { class: 'meta' }, [
+          el('span', { class: 'muted', text: p.size }),
+          el('span', { class: sold ? 'muted' : 'price', text: priceText })
+        ])
+      ])
+    ]);
+  }
+
+  function renderSizes() {
+    const box = $('sizes');
+    box.textContent = '';
+    const groups = (state.feed && state.feed.sizeGroups) || [];
+    const used = new Set(((state.feed && state.feed.pieces) || []).map((p) => p.group));
+    groups.filter((g) => used.has(g.name)).forEach((g) => {
+      const range = g.to == null ? g.from + '″+' : (g.from <= 0 ? '≤' + g.to + '″' : g.from + '–' + g.to + '″');
+      const on = state.sizes.includes(g.name);
+      box.appendChild(el('button', {
+        class: 'chip', type: 'button', 'aria-pressed': String(on),
+        onclick: () => {
+          state.sizes = on ? state.sizes.filter((s) => s !== g.name) : state.sizes.concat(g.name);
+          renderSizes(); renderGrid();
+        }
+      }, [el('b', { text: g.name }), el('span', { text: range })]));
+    });
+    box.hidden = box.children.length < 2;
+  }
+
+  function renderGrid() {
+    const grid = $('grid'), note = $('note');
+    grid.textContent = '';
+    note.hidden = true;
+    if (!state.feed) {
+      if (state.error) {
+        note.textContent = 'The gallery is taking a moment to load. Please refresh the page.';
+        note.hidden = false;
+      } else {
+        for (let i = 0; i < 4; i++) grid.appendChild(el('div', { class: 'card skeleton', 'aria-hidden': 'true' }, [el('div', { class: 'mat' })]));
+      }
+      return;
+    }
+    const list = visiblePieces();
+    list.forEach((p) => grid.appendChild(card(p)));
+    if (!list.length) {
+      note.textContent = state.feed.pieces.length
+        ? 'Nothing matches right now. New work is added after every show.'
+        : 'New work is coming soon. Follow along on Instagram in the meantime.';
+      note.hidden = false;
+    }
+  }
+
+  function renderHero() {
+    const box = $('hero-img');
+    box.textContent = '';
+    const list = (state.feed && state.feed.pieces) || [];
+    const pick = list.find((p) => p.status === 'available' && p.roomPhoto) ||
+                 list.find((p) => p.roomPhoto) || list.find((p) => p.status === 'available') || list[0];
+    box.hidden = !pick && !!state.feed;
+    if (!pick) return;
+    box.appendChild(el('img', { src: safeUrl(pick.roomPhoto || pick.photo), alt: pick.title + (pick.roomPhoto ? ', shown in a room' : '') }));
+  }
+
+  /* ---------- piece view ---------- */
+  function renderPiece(id) {
+    const body = $('piece-body');
+    body.textContent = '';
+    if (!state.feed) {
+      body.appendChild(el('p', { class: 'note', text: state.error ? 'This piece is taking a moment to load. Please refresh the page.' : 'Loading…' }));
+      return;
+    }
+    const p = state.feed.pieces.find((x) => x.id === id);
+    if (!p) {
+      body.appendChild(el('p', { class: 'note', text: "This piece isn't available to view anymore." }));
+      return;
+    }
+    document.title = p.title + ' · Kelly Papania Art';
+    const sold = p.status === 'sold';
+    const showRoom = state.view === 'room' && p.roomPhoto;
+    const stage = el('div', { class: 'stage' }, [showRoom
+      ? el('img', { class: 'room', src: safeUrl(p.roomPhoto), alt: p.title + ', shown in a room' })
+      : el('img', { class: 'art', src: safeUrl(p.photo), alt: p.title })]);
+    const setView = (v) => () => { state.view = v; renderPiece(id); };
+    const thumbs = p.roomPhoto ? el('div', { class: 'thumbs', role: 'group', 'aria-label': 'Photo view' }, [
+      el('button', { type: 'button', 'aria-label': 'Show the artwork', 'aria-pressed': String(!showRoom), onclick: setView('art') }, [el('img', { src: safeUrl(p.thumb), alt: '' })]),
+      el('button', { type: 'button', 'aria-label': 'Show it in a room', 'aria-pressed': String(!!showRoom), onclick: setView('room') }, [el('img', { src: safeUrl(p.roomPhoto), alt: '' })])
+    ]) : null;
+
+    const statusText = sold ? 'Sold' : (p.status === 'hold' ? 'On hold' : 'Available');
+    const specs = [['Size', p.size], ['Medium', p.medium], ['Framing', p.framing]].filter((r) => r[1]);
+    const subject = encodeURIComponent((sold ? 'Question about ' : 'Interested in ') + p.title);
+    const cta = sold
+      ? el('a', { class: 'btn', href: 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('Commission inquiry') }, [document.createTextNode('Ask about a commission')])
+      : el('a', { class: 'btn', href: 'mailto:' + SITE.email + '?subject=' + subject }, [document.createTextNode('Inquire about this piece')]);
+    const small = sold ? 'This piece has found its home.'
+      : p.status === 'hold' ? 'This piece is on hold. Reach out to join the waitlist.'
+      : 'One of a kind. Payment and shipping are arranged directly with Kelly.';
+
+    body.appendChild(el('div', { class: 'piece' }, [
+      el('div', { class: 'viewer' }, [stage, thumbs]),
+      el('div', { class: 'details' }, [
+        el('div', { style: 'display:flex;flex-direction:column;gap:10px' }, [
+          el('span', { class: 'status' + (sold ? ' sold' : ''), text: statusText }),
+          el('h1', { text: p.title }),
+          !sold ? el('span', { class: 'bigprice', text: p.price != null ? money(p.price) : 'Price on request' }) : null
+        ]),
+        specs.length ? el('div', { class: 'specs' }, specs.map((r) => el('div', {}, [el('span', { class: 'muted', text: r[0] }), el('span', { text: r[1] })]))) : null,
+        p.description ? el('p', { text: p.description }) : null,
+        el('div', { style: 'display:flex;flex-direction:column;gap:12px' }, [cta, el('p', { class: 'small', text: small })])
+      ])
+    ]));
+
+    const more = state.feed.pieces.filter((x) => x.id !== p.id && x.status === 'available').slice(0, 4);
+    if (more.length) {
+      body.appendChild(el('div', { class: 'more' }, [
+        el('h2', { text: 'More available work' }),
+        el('div', { class: 'grid' }, more.map(card))
+      ]));
+    }
+  }
+
+  /* ---------- routing ---------- */
+  let lastRoute = '';
+  function route() {
+    const m = location.hash.match(/^#\/piece\/(.+)$/);
+    const isPiece = !!m;
+    $('home').hidden = isPiece;
+    $('piece').hidden = !isPiece;
+    if (isPiece) {
+      const id = decodeURIComponent(m[1]);
+      if (lastRoute !== id) { state.view = 'art'; window.scrollTo(0, 0); }
+      lastRoute = id;
+      renderPiece(id);
+    } else {
+      document.title = 'Kelly Papania Art · Original paintings';
+      const target = location.hash.length > 1 && !location.hash.startsWith('#/') ? document.querySelector(location.hash) : null;
+      if (lastRoute || location.hash === '#/') { lastRoute = ''; requestAnimationFrame(() => (target ? target.scrollIntoView() : window.scrollTo(0, 0))); }
+    }
+  }
+
+  function renderAll() { renderHero(); renderSizes(); renderGrid(); route(); }
+
+  /* ---------- start ---------- */
+  fillStatic();
+  $('avail').addEventListener('click', () => {
+    state.availOnly = !state.availOnly;
+    $('avail').setAttribute('aria-pressed', String(state.availOnly));
+    renderGrid();
+  });
+  window.addEventListener('hashchange', route);
+
+  state.feed = loadCached();
+  renderAll();
+  fetchFeed().then((feed) => {
+    state.feed = feed; state.error = false; saveCached(feed); renderAll();
+  }).catch(() => {
+    state.error = true;
+    if (!state.feed) renderAll();
+  });
+})();
+</script>
 </body>
 </html>
